@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+
+  --color-ink: #14130f;
+  --color-ink-2: #141310;
+  --color-paper: #efece7;
+  --color-onyx: #0a0a0a;
+  --color-onyx-2: #0b0b0b;
+  --color-charcoal: #111111;
+  --color-panel: #161616;
+  --color-panel-2: #131313;
+  --color-cream: #eceae6;
+  --color-cream-2: #f2f0ec;
+  --color-cream-3: #e6e4e0;
+
+  --color-muted-1: #2a2825;
+  --color-muted-2: #4c4a46;
+  --color-muted-3: #57544f;
+  --color-muted-4: #5f5d5a;
+  --color-muted-5: #6b6862;
+  --color-muted-6: #6f6d69;
+  --color-muted-7: #7a7874;
+  --color-muted-8: #807e7a;
+  --color-muted-9: #8a8783;
+  --color-muted-10: #8f8d89;
+  --color-muted-11: #bdbbb7;
+  --color-muted-12: #c9c7c3;
+  --color-muted-13: #cfcdc9;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--color-onyx);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    opacity: 0.72;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

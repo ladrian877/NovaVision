@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import Nav from './Nav.astro';
+import LogoipsumMark from './LogoipsumMark.astro';
+import avatar1 from '../assets/images/avatar-1.jpg';
+import avatar2 from '../assets/images/avatar-2.jpg';
+import avatar3 from '../assets/images/avatar-3.jpg';
+import avatar4 from '../assets/images/avatar-4.jpg';
+
+const avatars = [avatar1, avatar2, avatar3, avatar4];
+---
+
+<section
+  aria-label="Hero"
+  class="relative h-[820px] overflow-hidden bg-paper text-ink"
+>
+  <Nav />
+
+  <!-- hero image (right, diagonal) -->
+  <div
+    class="absolute top-[50px] right-0 z-[6] h-[770px] w-[42%] [clip-path:polygon(20%_0,100%_0,100%_100%,2%_100%)]"
+  >
+    <img
+      src="/Hero.png"
+      alt="Woman wearing a futuristic VR headset"
+      class="h-full w-full scale-100 object-contain"
+    />
+  </div>
+
+  <!-- dark logo strip -->
+  <div
+    class="absolute inset-x-0 bottom-0 z-[8] h-[132px] bg-onyx [clip-path:polygon(100%_46%,56%_46%,50%_0,0_0,0_100%,100%_100%)]"
+  >
+    <div class="absolute inset-x-0 bottom-0 mx-auto flex h-[70px] w-full max-w-[1280px] items-center gap-[52px] px-[44px]">
+      <LogoipsumMark color="#8f8d89" />
+      <LogoipsumMark color="#5f5d5a" />
+    </div>
+  </div>
+
+  <!-- content -->
+  <div class="relative z-20 mx-auto h-full max-w-[1280px] px-[44px]">
+    <div class="absolute top-[152px] left-[44px]">
+      <div class="text-[11px] font-semibold tracking-[.42em] text-muted-2">FUTURISTIC</div>
+      <div class="mt-5 flex gap-4">
+        <h1 class="m-0 font-display text-[74px] leading-[.96] font-medium text-ink-2">
+          NEW DIGITAL<br />UNIVERSE
+        </h1>
+      </div>
+      <div class="mt-10 flex items-center gap-[26px]">
+        <a href="#" class="rounded-[30px] bg-ink-2 px-[26px] py-[14px] text-[13px] font-medium text-cream">
+          Get Started
+        </a>
+        <a href="#" class="text-[13px] font-medium text-ink-2">Contact Us</a>
+      </div>
+    </div>
+
+    <!-- fila horizontal: trusted -> description -> stat, alineados al final -->
+    <div class="absolute top-[490px] left-[44px] flex items-end gap-[40px]">
+      <!-- trusted -->
+      <div>
+        <div class="mb-3.5 text-[13.5px] text-muted-5">Trusted by Clients</div>
+        <div class="flex items-center gap-5">
+          <div class="flex">
+            {
+              avatars.map((avatar, i) => (
+                <div
+                  class:list={[
+                    'h-[46px] w-[46px] overflow-hidden rounded-full border-2 border-paper',
+                    i > 0 && '-ml-3.5',
+                  ]}
+                >
+                  <Image src={avatar} alt="" class="h-full w-full object-cover" />
+                </div>
+              ))
+            }
+          </div>
+          <span class="text-[26px] font-medium text-ink-2">20+</span>
+        </div>
+      </div>
+
+      <!-- description -->
+      <div class="flex max-w-[380px] items-start gap-6">
+        <div class="flex h-14 w-14 flex-none items-center justify-center rounded-full border border-black/[.18]">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#141310" stroke-width="1.4">
+            <circle cx="8" cy="12" r="4"></circle>
+            <circle cx="16" cy="12" r="4"></circle>
+          </svg>
+        </div>
+        <p class="m-0 text-[14.5px] leading-[1.6] text-muted-3">
+          In this futuristic realm, users can explore hyper-realistic virtual environments, interact with AI-driven
+          avatars.
+        </p>
+      </div>
+
+      <!-- stat -->
+      <div class="relative top-[30px] flex h-[108px] w-[108px] flex-none items-center justify-center">
+        <svg class="absolute inset-0 h-full w-full" viewBox="0 0 136 136" fill="none">
+          <circle id="stat-orbit-path" cx="68" cy="68" r="66" class="stroke-ink-2" stroke-width="1"></circle>
+          <circle
+            id="stat-orbit-dot"
+            cx="0"
+            cy="0"
+            r="3.5"
+            class="fill-ink-2"
+            style="transform: translate(134px, 68px)"
+          ></circle>
+        </svg>
+        <div class="relative text-center">
+          <div class="text-[27px] font-medium tracking-[-.01em] text-ink-2">47.2%</div>
+          <div class="mt-0.5 text-[11px] text-muted-5">Reality</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { animate, createMotionPath } from 'animejs';
+
+  const { translateX, translateY } = createMotionPath('#stat-orbit-path');
+
+  animate('#stat-orbit-dot', {
+    translateX,
+    translateY,
+    ease: 'linear',
+    duration: 7000,
+    loop: true,
+  });
+</script>

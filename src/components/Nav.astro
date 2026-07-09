@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro';
+---
+
+<nav class="absolute inset-x-0 top-0 z-30 mx-auto flex h-[82px] w-full max-w-[1280px] items-center justify-between px-[44px]">
+  <Logo size={24} stroke="#14130f" class="text-[19px] tracking-[-0.01em]" />
+
+  <div class="flex items-center gap-[38px] text-[13.5px] text-[#2a2825]">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <div class="flex w-[280px] items-center gap-[11px] rounded-[30px] border border-black/[.08] bg-white px-[18px] py-[11px]">
+    <input
+      placeholder="I am looking for…"
+      class="min-w-0 flex-1 border-0 bg-transparent font-sans text-[12.5px] text-ink outline-none"
+    />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14130f" stroke-width="1.6">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </svg>
+  </div>
+</nav>

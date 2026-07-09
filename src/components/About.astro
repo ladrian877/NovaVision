@@ -1,0 +1,46 @@
+---
+const tags = ['Digital', 'Reality', 'Next'];
+---
+
+<section
+  aria-label="About"
+  class="mx-auto grid max-w-[1280px] grid-cols-[0.9fr_1.1fr] items-center gap-[70px] px-[44px] pt-[118px] pb-[90px]"
+>
+  <div class="h-[560px] overflow-hidden rounded-[4px]">
+    <img
+      src="/AboutUs.png"
+      alt="Reflective black helmet portrait"
+      class="h-full w-full object-cover [-webkit-mask-image:linear-gradient(to_top,transparent,black_45%)] [mask-image:linear-gradient(to_top,transparent,black_45%)]"
+    />
+  </div>
+  <div>
+    <div class="text-center text-[11px] font-semibold tracking-[.42em] text-muted-7">ABOUT US</div>
+    <h2 class="mt-[22px] text-[56px] leading-[1.0] font-semibold tracking-[-.015em] text-cream-2 uppercase">
+      The Digital<br />Frontier
+    </h2>
+    <div class="mt-[26px] flex gap-[11px]">
+      {
+        tags.map((tag) => (
+          <span class="rounded-[20px] border border-white/[.16] px-[18px] py-[7px] text-xs text-muted-12">
+            {tag}
+          </span>
+        ))
+      }
+    </div>
+    <p class="mt-7 max-w-[430px] text-[13px] leading-[1.7] text-muted-10">
+      Step into The Digital Frontier, where the boundaries between reality and virtual innovation disappear. This is
+      the next era of immersive technology.
+    </p>
+    <div class="mt-10 flex items-center gap-[30px]">
+      <a href="#" class="rounded-[30px] bg-cream-2 px-[26px] py-[13px] text-[13px] font-medium text-ink-2">
+        Learn More
+      </a>
+      <a href="#" class="flex items-center gap-[11px] text-[13px] text-cream-3">
+        <span class="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-white/[.22]">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#e6e4e0"><path d="M7 5v14l11-7z"></path></svg>
+        </span>
+        Watch a Video
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import testimonial1 from '../assets/images/testimonial-1.jpg';
+import testimonial2 from '../assets/images/testimonial-2.jpg';
+import testimonial3 from '../assets/images/testimonial-3.jpg';
+
+const testimonials = [
+  {
+    quote: 'NovaVision completely transformed the way I interact with virtual reality.',
+    name: 'James Rizaki',
+    avatar: testimonial1,
+    offset: false,
+  },
+  {
+    quote: "Our team has adopted NovaVision's VR collaboration tools.",
+    name: 'Samantha Leonardo',
+    avatar: testimonial2,
+    offset: true,
+  },
+  {
+    quote: "I've been gaming in VR for years, but NovaVision's technology.",
+    name: 'Mark Trevor',
+    avatar: testimonial3,
+    offset: false,
+  },
+];
+---
+
+<section aria-label="Voices" class="relative mx-auto max-w-[1280px] px-[44px] pt-[60px] pb-[110px]">
+  <svg
+    viewBox="0 0 1200 300"
+    preserveAspectRatio="none"
+    class="pointer-events-none absolute inset-x-0 bottom-[60px] z-0 h-[220px] w-full"
+  >
+    <path
+      d="M0 40 C 260 40 300 220 560 220 S 940 40 1200 40"
+      fill="none"
+      stroke="rgba(255,255,255,.08)"
+      stroke-width="1"
+    ></path>
+  </svg>
+
+  <div class="relative z-[2] grid grid-cols-[1fr_1.1fr] gap-[70px]">
+    <div>
+      <h2 class="m-0 text-[56px] leading-[1.02] font-semibold tracking-[-.015em] text-cream-2 uppercase">
+        Voices of the<br />Future
+      </h2>
+      <div class="my-[34px] h-px max-w-[340px] bg-white/[.12]"></div>
+      <p class="m-0 max-w-[360px] text-[13px] leading-[1.7] text-muted-10">
+        Here, you'll hear firsthand from users, pioneers, and tech enthusiasts who are shaping the next generation of
+        virtual reality and futuristic technology. Explore their stories and discover how we is transforming the way
+        we interact with the digital world.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-[22px]">
+      {
+        testimonials.map((t) => (
+          <div
+            class:list={[
+              'flex items-center justify-between gap-[26px] rounded-2xl border border-white/[.06] bg-panel-2 px-7 py-[26px]',
+              t.offset && 'ml-10',
+            ]}
+          >
+            <div>
+              <p class="m-0 mb-4 text-[13px] leading-[1.6] text-muted-12">{t.quote}</p>
+              <div class="text-[13px] font-semibold text-cream-2">{t.name}</div>
+            </div>
+            <div class="h-[58px] w-[58px] flex-none overflow-hidden rounded-full bg-[#222]">
+              <Image src={t.avatar} alt={t.name} class="h-full w-full object-cover" />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

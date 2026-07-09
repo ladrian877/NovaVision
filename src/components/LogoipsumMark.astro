@@ -1,0 +1,13 @@
+---
+interface Props {
+  color?: string;
+  class?: string;
+}
+
+const { color = '#5f5d5a', class: className } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-2 text-sm font-medium', className]} style={{ color }}>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill={color}><path d="M12 2a10 10 0 0 0 0 20z"></path></svg>
+  Logoipsum
+</span>

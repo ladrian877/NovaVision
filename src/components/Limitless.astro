@@ -1,0 +1,33 @@
+---
+import LimitlessTabs from './LimitlessTabs';
+
+const limitlessImages = {
+  Innovation: '/Innovation.png',
+  Technology: '/Innovation.png',
+  Experience: '/Innovation.png',
+};
+---
+
+<section aria-label="Limitless" class="mx-auto max-w-[1280px] px-[44px] pt-10 pb-[100px]">
+  <h2 class="m-0 mb-[70px] text-[56px] leading-[1.02] font-semibold tracking-[-.015em] text-cream-2 uppercase">
+    Limitless Possibilities<br />With NovaVision
+  </h2>
+  <div class="grid grid-cols-[140px_1.25fr_1fr] items-start gap-14">
+    <LimitlessTabs client:load images={limitlessImages} />
+
+    <div>
+      <h3 class="m-0 text-[22px] leading-[1.3] font-medium text-cream-2">
+        How VR is Transforming<br />Our Digital World
+      </h3>
+      <p class="mt-[22px] max-w-[340px] text-[13px] leading-[1.7] text-muted-10">
+        Virtual Reality (VR) is no longer a concept of the future—it's a reality reshaping how we interact, work, and
+        entertain ourselves.
+      </p>
+      <a href="#" class="mt-6 inline-block text-xs font-medium text-cream-3">Learn More</a>
+      <div class="mt-14 flex max-w-[340px] justify-between text-xs text-muted-8">
+        <span>08 February 2025</span>
+        <span class="text-muted-12">Henry Leonardo</span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+---
+const services = [
+  {
+    title: 'Reality Development',
+    description:
+      'Step into the future with our custom VR development services, designed to create immersive digital experiences.',
+    icon: 'headset',
+  },
+  {
+    title: 'Digital Assistants',
+    description:
+      "Enhance customer engagement and operational efficiency with our AI-driven virtual assistants. These intelligent avatars.",
+    icon: 'send',
+  },
+  {
+    title: 'Gaming Solutions',
+    description: 'Revolutionize the gaming industry with our next-generation VR game development services.',
+    icon: 'gamepad',
+  },
+] as const;
+---
+
+<section aria-label="Our Service" class="mx-auto max-w-[1280px] px-[44px] pt-10 pb-[100px]">
+  <div class="mb-[52px] flex items-center justify-between">
+    <h2 class="m-0 text-[50px] font-semibold tracking-[-.01em] text-cream-2 uppercase">Our Service</h2>
+    <div class="flex gap-3">
+      <span class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/[.18]">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cfcdc9" stroke-width="1.6">
+          <path d="m15 6-6 6 6 6"></path>
+        </svg>
+      </span>
+      <span class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/[.18]">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cfcdc9" stroke-width="1.6">
+          <path d="m9 6 6 6-6 6"></path>
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-6">
+    {
+      services.map((service) => (
+        <div class="rounded-[14px] border border-white/[.05] bg-panel px-[34px] pt-10 pb-[34px] text-center">
+          <div class="mx-auto mb-[26px] flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#242424]">
+            {service.icon === 'headset' && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e6e4e0" stroke-width="1.4">
+                <rect x="2" y="8" width="20" height="9" rx="4.5" />
+                <circle cx="8" cy="12.5" r="1.4" />
+                <circle cx="16" cy="12.5" r="1.4" />
+              </svg>
+            )}
+            {service.icon === 'send' && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e6e4e0" stroke-width="1.4">
+                <path d="M12 3 19 20 12 16 5 20z" />
+              </svg>
+            )}
+            {service.icon === 'gamepad' && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e6e4e0" stroke-width="1.4">
+                <rect x="2" y="7" width="20" height="10" rx="5" />
+                <path d="M7 10v4M5 12h4" />
+                <circle cx="16" cy="11" r="1" />
+                <circle cx="17.5" cy="14" r="1" />
+              </svg>
+            )}
+          </div>
+          <h3 class="m-0 mb-4 text-[17px] font-medium text-cream-2">{service.title}</h3>
+          <p class="m-0 mb-[26px] text-xs leading-[1.7] text-muted-8">{service.description}</p>
+          <a href="#" class="text-xs font-medium text-cream-3">Learn More</a>
+        </div>
+      ))
+    }
+  </div>
+</section>
